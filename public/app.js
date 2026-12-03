@@ -111,7 +111,8 @@
     /* Entalsklossarna ligger i ett 3×3-rutnät, så brädan behöver bara tre
        kolumner för dem och bitarna blir stora även på en telefon. Bygget
        centreras och står på en golvlinje, så det ser likadant ut hela tiden. */
-    var nTen = Math.max(1, S.p.tiotal);
+    /* plats för fler tiostavar än talet behöver, om barnet lägger för många: allt ryms på brädan */
+    var nTen = Math.max(1, S.p.tiotal, S.tiotal);
     var cols = nTen + 4;
     var slot = Math.floor(Math.min((w - 2 * PAD) / (cols + 0.6), (hh - 2 * PAD) / 8.7));
     slot = Math.max(slot, 6);
