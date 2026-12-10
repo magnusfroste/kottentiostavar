@@ -97,7 +97,7 @@
    * ------------------------------------------------------------------ */
   var S = {
     skärm: "start", niva: 1, runda: 1, item: 0, svarRätt: 0, stjärnor: 0,
-    felförsök: 0, p: null, tiotal: 0, ental: 0, klar: false, senast: null
+    felförsök: 0, p: null, tiotal: 0, ental: 0, klar: false, senast: null, nr: 0
   };
 
   var PAD = 12;
@@ -225,6 +225,7 @@
 
   function nyUppgift() {
     S.p = uppgift(S.niva);
+    S.nr++;
     S.tiotal = 0; S.ental = 0; S.klar = false; S.felförsök = 0; S.senast = null;
     visaMal(); ritaScen(); ritaPrickar();
     sag(S.p.fraga);
@@ -269,9 +270,15 @@
       setTimeout(function () { ljud(780, 0.14, "sine"); }, 130);
       setTimeout(function () { ljud(1040, 0.18, "sine"); }, 260);
       sag("Rätt! " + p.text);
+      /* vidare tidigast efter 2,3 s och först när rösten har läst klart – och bara om barnet
+         fortfarande är på samma uppgift (inte har börjat om eller lämnat spelet) */
+      var nr = S.nr;
       setTimeout(function () {
-        kottenByt("glad");
-        if (S.item >= RUNDA) rundaKlar(); else nyUppgift();
+        window.__rostNar(function () {
+          if (nr !== S.nr || S.skärm !== "spel") return;
+          kottenByt("glad");
+          if (S.item >= RUNDA) rundaKlar(); else nyUppgift();
+        });
       }, 2300);
       return;
     }
